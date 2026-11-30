@@ -2,7 +2,7 @@
 
 Welcome to my cybersecurity portfolio!
 
-I'm currently learning cybersecurity and building my skills through hands-on labs and personal projects. I'm especially interested in security monitoring, network security, Linux, and understanding how cybersecurity professionals investigate suspicious activity.
+I'm currently learning cybersecurity and building my skills through hands-on labs and personal projects. I'm especially interested in security monitoring, network security, Linux, threat intelligence, and understanding how cybersecurity professionals investigate suspicious activity.
 
 I created this portfolio to document what I've learned, practice using different security tools, and show the progress I'm making.
 
@@ -79,7 +79,45 @@ One thing I learned was that not every error message or unfamiliar service means
 - Identifying potential security and system maintenance concerns
 - Documenting findings from a basic security investigation
 
-**Tools:** Ubuntu Desktop, Linux Terminal, VirtualBox
+**Tools:** Ubuntu, Linux Terminal, VirtualBox
+
+### 04 — GitHub Repository Threat Investigation
+
+[View Project](04-Threat-Intelligence/GitHub-Repository-Investigation/README.md)
+
+For this project, I wanted to learn how cybersecurity analysts investigate publicly available software without having to run it.
+
+I started by preparing my Ubuntu virtual machine and reviewing its security settings. I then used GitHub's REST API to collect information about the public curl repository, including its history, ownership, development activity, and file structure.
+
+During the investigation, I enumerated 4,658 repository entries and narrowed 4,611 file entries down to 89 files that matched the extensions I was interested in reviewing.
+
+I selected a Windows batch script for further analysis. Using Linux command-line tools, I decoded its source code, searched for potentially suspicious instructions, and investigated the purpose of two file deletion commands.
+
+One of the most interesting parts was learning that commands that appear suspicious at first can actually serve a legitimate purpose. By tracing the arguments used by the deletion commands, I found that the observed behavior was consistent with generating and cleaning software development project files.
+
+I also encountered unexpected API results and command errors throughout the investigation. Troubleshooting these issues helped me understand why validating evidence is important before reaching a conclusion.
+
+No malicious behavior was confirmed within the scope of my investigation. I did not execute the script or handle live malware.
+
+**What I practiced:**
+- Open-source intelligence (OSINT)
+- Operational security (OPSEC)
+- Virtual machine hardening
+- Collecting information through REST APIs
+- Processing and filtering JSON data
+- Investigating repository and account history
+- Recursive file enumeration
+- Using regular expressions
+- Security triage
+- Base64 decoding
+- Static source code analysis
+- Searching for potentially suspicious commands
+- Basic data flow analysis
+- Identifying potentially misleading keyword matches
+- Troubleshooting and validating evidence
+- Documenting security findings and limitations
+
+**Tools:** Ubuntu, VirtualBox, GitHub REST API, curl, jq, base64, head, sed, grep
 
 ## Skills I'm Learning
 
@@ -114,6 +152,35 @@ I'm currently building my knowledge in several areas of cybersecurity.
 - Network connections and listening ports
 - Basic firewall configuration
 - Software updates and package management
+- Basic system hardening
+
+**Threat Intelligence**
+- Open-source intelligence (OSINT)
+- Operational security (OPSEC)
+- Repository and account investigations
+- API-based intelligence collection
+- Security triage
+- Evidence validation
+- False-positive analysis
+- Security investigation reporting
+
+**Static Analysis**
+- Source code inspection
+- Behavioral pattern searching
+- Base64 decoding
+- Regular expressions
+- File extension analysis
+- Basic data flow analysis
+- Understanding potentially suspicious software behavior
+
+**Technical Tools and Data Analysis**
+- GitHub REST API
+- JSON processing with jq
+- Data collection with curl
+- Linux command pipelines
+- Text processing with grep, sed, and head
+- Data filtering and aggregation
+- Command-line troubleshooting
 
 I'm still developing these skills and plan to continue adding projects as I learn more.
 
@@ -123,17 +190,28 @@ For my projects, I use Windows 11 and Ubuntu virtual machines in VirtualBox.
 
 This gives me a controlled environment where I can practice commands, explore security tools, and investigate system and network activity.
 
-I also use GitHub to organize my projects and Obsidian to keep track of what I'm learning.
+For threat intelligence investigations, I also review my virtual machine's security settings, apply available software updates, and create snapshots before beginning my work.
 
-All projects are completed in my own authorized lab environment.
+I use GitHub to organize my projects and Obsidian to keep track of what I'm learning.
+
+My investigations are limited to authorized lab environments, publicly available information, and read-only analysis of public resources.
 
 ## What I'm Working Toward
 
 My goal is to continue improving my technical skills and eventually work in cybersecurity.
 
-I'm particularly interested in security monitoring, investigating suspicious activity, and understanding how businesses can better protect their systems.
+I'm particularly interested in security monitoring, threat intelligence, malware analysis, and investigating suspicious activity.
 
-I also enjoy learning how different operating systems and networks work.
+I enjoy learning how different operating systems, networks, and software applications work. I also enjoy investigating unfamiliar behavior and using technical evidence to understand what is happening.
+
+I'm currently working toward developing stronger skills in:
+
+- Security operations (SOC)
+- Threat intelligence
+- Threat hunting
+- Malware analysis
+- Incident response
+- Digital forensics
 
 I'm still learning, and I know there's a lot more to cybersecurity than what I've practiced so far.
 
@@ -141,4 +219,4 @@ I'll continue updating this portfolio as I complete more labs, learn new tools, 
 
 ---
 
-*These projects are part of my learning experience. They represent hands-on practice rather than professional incident-response work. I review screenshots before publishing to avoid sharing unnecessary personal or system information. Raw authentication logs and packet captures are not included.*
+*These projects are part of my learning experience. They represent hands-on practice rather than professional incident-response work. I review and redact screenshots before publishing to avoid sharing unnecessary personal or system information. Raw authentication logs, packet captures, and live malware samples are not included.*
