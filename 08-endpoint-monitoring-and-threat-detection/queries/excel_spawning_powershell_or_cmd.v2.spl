@@ -1,0 +1,1 @@
+ParentImage="*\\EXCEL.EXE" (Image IN ("*\\powershell.exe", "*\\cmd.exe"))

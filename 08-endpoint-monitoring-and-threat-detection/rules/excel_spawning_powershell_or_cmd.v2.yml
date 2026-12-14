@@ -1,0 +1,17 @@
+title: Microsoft Excel Spawning PowerShell or CMD
+status: experimental
+description: Detects Microsoft Excel launching PowerShell or Command Prompt.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\EXCEL.EXE'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\cmd.exe'
+    condition: selection
+falsepositives:
+    - Authorized Office automation
+    - Legitimate administrative scripts
+level: medium
